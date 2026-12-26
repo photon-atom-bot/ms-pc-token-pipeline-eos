@@ -1,0 +1,18 @@
+name: Validate Streaming de tokens até EOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-upstream:
+    uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/microsoft-pc-management-validation-suite.yml@797d19f43d102209b4a4409535e5d1bc229c5aec
+    with:
+      source_ref: 797d19f43d102209b4a4409535e5d1bc229c5aec
+      validator_id: token-pipeline-eos
